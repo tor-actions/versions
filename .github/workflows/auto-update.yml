@@ -20,7 +20,7 @@ jobs:
       - name: Retrieve latest version
         id: latest_version
         run: |
-          latest_version="$(wget -q https://gitweb.torproject.org/tor.git/plain/ChangeLog -O - | grep -E -m10 '^Changes in version\s[0-9]*\.[0-9]*\.[0-9]*\.[0-9]*\s' | sed 's/^.*[^0-9]\([0-9]*\.[0-9]*\.[0-9]*\.[0-9]*\).*$/\1/' | sort -rV | head -n 1)"
+          latest_version="$(curl -sSfL https://gitweb.torproject.org/tor.git/plain/ChangeLog | grep -E -m10 '^Changes in version\s[0-9]*\.[0-9]*\.[0-9]*\.[0-9]*\s' | sed 's/^.*[^0-9]\([0-9]*\.[0-9]*\.[0-9]*\.[0-9]*\).*$/\1/' | sort -rV | head -n 1)"
           latest_version_formatted=$(echo ${latest_version} | sed 's/\(.*\)\./\1-rc/')
           echo "latest_version=${latest_version}" >> $GITHUB_OUTPUT
           echo "latest_version_formatted=${latest_version_formatted}" >> $GITHUB_OUTPUT
